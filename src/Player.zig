@@ -12,12 +12,12 @@ pub const Zon = @import("Player/Zon.zig");
 pub const Storage = @import("Player/Storage.zig");
 pub const Temporaries = @import("Player/Temporaries.zig");
 
-const remielle = @import("remielle.zig");
-const gen = remielle.protobuf.gen;
-const pack = remielle.protobuf.pack;
-const features = remielle.protobuf.features;
-const battle = remielle.battle;
-const assets = remielle.assets;
+const cecilia = @import("cecilia.zig");
+const gen = cecilia.protobuf.gen;
+const pack = cecilia.protobuf.pack;
+const features = cecilia.protobuf.features;
+const battle = cecilia.battle;
+const assets = cecilia.assets;
 
 pub const Sync = struct {
     needs_player_sync_notify: bool,
@@ -882,7 +882,7 @@ pub fn buildEnterFloorScNotify(player: *Player) ?gen.EnterFloorScNotify {
 
 pub fn notifyViewObjects(
     player: *Player,
-    sink: *remielle.session.Sink,
+    sink: *cecilia.session.Sink,
 ) !void {
     const view_objects = &(player.temp.view_objects orelse return);
 
@@ -903,7 +903,7 @@ const entity_count_max =
     assets.Group.table.monster_ids.len;
 
 fn notifyGroupMemberCreation(
-    sink: *remielle.session.Sink,
+    sink: *cecilia.session.Sink,
     group_id_list: []const u32,
 ) !void {
     var group_member_buffer: [entity_count_max]gen.GroupMemberId = undefined;
@@ -927,7 +927,7 @@ fn notifyGroupMemberCreation(
 }
 
 fn notifyGroupOrders(
-    sink: *remielle.session.Sink,
+    sink: *cecilia.session.Sink,
     group_id_list: []const u32,
 ) !void {
     for (group_id_list) |group_id| {
@@ -949,7 +949,7 @@ fn notifyGroupOrders(
     }
 }
 
-fn notifyMasterEntityAppearance(player: *Player, sink: *remielle.session.Sink) !void {
+fn notifyMasterEntityAppearance(player: *Player, sink: *cecilia.session.Sink) !void {
     const avatar_id = player.getControlBigSceneAvatarId();
     const entity_id = player.temp.view_objects.?.master_entity_id;
     const position = player.storage.big_scene.position;
@@ -973,11 +973,11 @@ fn notifyMasterEntityAppearance(player: *Player, sink: *remielle.session.Sink) !
 }
 
 const EntityBatch = struct {
-    sink: *remielle.session.Sink,
+    sink: *cecilia.session.Sink,
     buffer: []gen.SceneEntityInfo,
     count: usize,
 
-    fn init(sink: *remielle.session.Sink, buffer: []gen.SceneEntityInfo) EntityBatch {
+    fn init(sink: *cecilia.session.Sink, buffer: []gen.SceneEntityInfo) EntityBatch {
         return .{
             .sink = sink,
             .buffer = buffer,
@@ -1006,7 +1006,7 @@ const EntityBatch = struct {
 
 fn notifyGroupEntitiesAppearance(
     vo: *Temporaries.ViewObjects,
-    sink: *remielle.session.Sink,
+    sink: *cecilia.session.Sink,
     group_id_list: []const u32,
 ) !void {
     var buffer: [128]gen.SceneEntityInfo = undefined;

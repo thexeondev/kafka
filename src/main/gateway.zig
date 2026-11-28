@@ -4,17 +4,17 @@ const mem = std.mem;
 const Allocator = std.mem.Allocator;
 const IpAddress = std.Io.net.IpAddress;
 
-const remielle = @import("remielle");
-const rsa = remielle.rsa;
-const sdk = remielle.sdk;
-const Player = remielle.Player;
-const Command = remielle.Command;
-const protobuf = remielle.protobuf;
+const cecilia = @import("cecilia");
+const rsa = cecilia.rsa;
+const sdk = cecilia.sdk;
+const Player = cecilia.Player;
+const Command = cecilia.Command;
+const protobuf = cecilia.protobuf;
 const PacketHead = protobuf.gen.PacketHead;
 const PlayerGetTokenCsReq = protobuf.gen.PlayerGetTokenCsReq;
 const PlayerGetTokenScRsp = protobuf.gen.PlayerGetTokenScRsp;
 
-const log = std.log.scoped(.@"remielle::gateway");
+const log = std.log.scoped(.@"cecilia::gateway");
 
 const Server = @import("root").Server;
 
@@ -154,7 +154,7 @@ fn serveConnection(
             .needs_save = false,
         };
 
-        var session: remielle.session.TypeErased = .{
+        var session: cecilia.session.TypeErased = .{
             .command = &command,
             .player = &player,
             .time = &.{
@@ -169,7 +169,7 @@ fn serveConnection(
             .conf = server.conf,
         };
 
-        try remielle.commands.execute(&session);
+        try cecilia.commands.execute(&session);
 
         if (session.player.needs_save) {
             try player_storage.saveToFile(io, server.storage.player_dir, player_storage_file_path);
@@ -193,7 +193,7 @@ const Client = struct {
         client.player_uid = token.player_uid;
         client.packet_id_counter = 0;
 
-        remielle.random.getDecryptVector(&client.decrypt_vector, token.rand_key);
+        cecilia.random.getDecryptVector(&client.decrypt_vector, token.rand_key);
     }
 };
 

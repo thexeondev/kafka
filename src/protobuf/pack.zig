@@ -1,14 +1,14 @@
 const std = @import("std");
 const ArrayList = std.ArrayList;
 
-const remielle = @import("../remielle.zig");
-const Player = remielle.Player;
-const battle = remielle.battle;
-const protobuf = remielle.protobuf;
-const gen = remielle.protobuf.gen;
-const templates = remielle.templates;
-const Configuration = remielle.Configuration;
-const BoundedMultiArray = remielle.BoundedMultiArray;
+const cecilia = @import("../cecilia.zig");
+const Player = cecilia.Player;
+const battle = cecilia.battle;
+const protobuf = cecilia.protobuf;
+const gen = cecilia.protobuf.gen;
+const templates = cecilia.templates;
+const Configuration = cecilia.Configuration;
+const BoundedMultiArray = cecilia.BoundedMultiArray;
 
 const Skill = enum(u8) {
     common_attack = 0,

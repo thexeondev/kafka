@@ -7,8 +7,8 @@ const Temporaries = @This();
 const std = @import("std");
 const assert = std.debug.assert;
 
-const remielle = @import("../remielle.zig");
-const assets = remielle.assets;
+const cecilia = @import("../cecilia.zig");
+const assets = cecilia.assets;
 
 pub const init: Temporaries = .{
     .cur_battle = null,

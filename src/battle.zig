@@ -1,9 +1,9 @@
 const std = @import("std");
 
-const remielle = @import("remielle.zig");
-const Player = remielle.Player;
-const templates = remielle.templates;
-const IntMultiSet = remielle.IntMultiSet;
+const cecilia = @import("cecilia.zig");
+const Player = cecilia.Player;
+const templates = cecilia.templates;
+const IntMultiSet = cecilia.IntMultiSet;
 
 const rate_div = 10_000;
 const rupture_weapon_type = 6;

@@ -1,12 +1,12 @@
 const std = @import("std");
 const ArrayList = std.ArrayList;
 
-const remielle = @import("../remielle.zig");
-const client = remielle.client;
-const Player = remielle.Player;
-const Session = remielle.Session;
-const protobuf = remielle.protobuf;
-const templates = remielle.templates;
+const cecilia = @import("../cecilia.zig");
+const client = cecilia.client;
+const Player = cecilia.Player;
+const Session = cecilia.Session;
+const protobuf = cecilia.protobuf;
+const templates = cecilia.templates;
 
 pub fn VideoGetInfoCsReq(session: Session(.VideoGetInfoCsReq)) !void {
     // TODO

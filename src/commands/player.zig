@@ -1,8 +1,8 @@
-const remielle = @import("../remielle.zig");
-const Player = remielle.Player;
-const Session = remielle.Session;
-const protobuf = remielle.protobuf;
-const templates = remielle.templates;
+const cecilia = @import("../cecilia.zig");
+const Player = cecilia.Player;
+const Session = cecilia.Session;
+const protobuf = cecilia.protobuf;
+const templates = cecilia.templates;
 
 pub fn PlayerLoginCsReq(session: Session(.PlayerLoginCsReq)) !void {
     return session.respond(.{});

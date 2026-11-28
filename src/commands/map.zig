@@ -2,11 +2,11 @@ const std = @import("std");
 const mem = std.mem;
 const ArrayList = std.ArrayList;
 
-const remielle = @import("../remielle.zig");
-const assets = remielle.assets;
-const Session = remielle.Session;
-const protobuf = remielle.protobuf;
-const templates = remielle.templates;
+const cecilia = @import("../cecilia.zig");
+const assets = cecilia.assets;
+const Session = cecilia.Session;
+const protobuf = cecilia.protobuf;
+const templates = cecilia.templates;
 
 pub fn GetAreaMapDataCsReq(session: Session(.GetAreaMapDataCsReq)) !void {
     var groups_buffer: [

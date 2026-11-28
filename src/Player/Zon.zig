@@ -8,11 +8,11 @@ const mem = std.mem;
 const assert = std.debug.assert;
 const Allocator = std.mem.Allocator;
 
-const remielle = @import("../remielle.zig");
-const client = remielle.client;
-const Player = remielle.Player;
-const templates = remielle.templates;
-const Storage = remielle.Player.Storage;
+const cecilia = @import("../cecilia.zig");
+const client = cecilia.client;
+const Player = cecilia.Player;
+const templates = cecilia.templates;
+const Storage = cecilia.Player.Storage;
 
 role: Role,
 main_city: MainCity,

@@ -2,9 +2,9 @@ const std = @import("std");
 const mem = std.mem;
 const Allocator = std.mem.Allocator;
 
-const remielle = @import("remielle.zig");
-const Configuration = remielle.Configuration;
-const rsa = remielle.rsa;
+const cecilia = @import("cecilia.zig");
+const Configuration = cecilia.Configuration;
+const rsa = cecilia.rsa;
 
 pub const QueryDispatchResponseOptions = struct {
     /// Used for scratch allocations.

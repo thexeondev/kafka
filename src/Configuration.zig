@@ -4,10 +4,10 @@ const std = @import("std");
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
 
-const remielle = @import("remielle.zig");
-const fatal = remielle.cli.fatal;
+const cecilia = @import("cecilia.zig");
+const fatal = cecilia.cli.fatal;
 
-pub const defaults: Configuration = @import("defaults/remielle.zon");
+pub const defaults: Configuration = @import("defaults/cecilia.zon");
 
 version: Version,
 hadal: Hadal,

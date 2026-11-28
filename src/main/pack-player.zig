@@ -4,15 +4,15 @@ const mem = std.mem;
 const process = std.process;
 const Allocator = std.mem.Allocator;
 
-const remielle = @import("remielle");
-const Player = remielle.Player;
-const templates = remielle.templates;
+const cecilia = @import("cecilia");
+const Player = cecilia.Player;
+const templates = cecilia.templates;
 
-const log = std.log.scoped(.@"remielle-pack-player");
+const log = std.log.scoped(.@"cecilia-pack-player");
 
 pub fn usage(io: Io) noreturn {
     Io.File.stdout().writeStreamingAll(io,
-        \\Usage: remielle pack-player [input] [options]
+        \\Usage: cecilia pack-player [input] [options]
         \\
         \\Options:
         \\  --help, -h  Print this help and exit
@@ -22,7 +22,7 @@ pub fn usage(io: Io) noreturn {
     process.exit(0);
 }
 
-pub fn run(io: Io, gpa: Allocator, args: *remielle.cli.Args) !void {
+pub fn run(io: Io, gpa: Allocator, args: *cecilia.cli.Args) !void {
     var input_path_maybe: ?[]const u8 = null;
     var output_path_maybe: ?[]const u8 = null;
 
