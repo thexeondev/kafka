@@ -4,19 +4,19 @@
         .cdn = .{
             .hotfix = .{
                 .design_data = .{
-                    .base_url = "https://autopatchcn.juequling.com/design_data/beta_live/output_20896750_f2b09f710d/client/",
-                    .data_revision = "20893147",
-                    .md5_files = "[{\"fileName\":\"data_version\",\"fileSize\":6672,\"fileMD5\":\"5027025871367023818\"}]",
+                    .base_url = "https://autopatchcn.juequling.com/design_data/beta_live/output_20911196_4297396931/client/",
+                    .data_revision = "20904810",
+                    .md5_files = "[{\"fileName\":\"data_version\",\"fileSize\":6668,\"fileMD5\":\"14100536520629080028\"}]",
                 },
                 .game_res = .{
                     .audio_revision = "20863416",
-                    .base_url = "https://autopatchcn.juequling.com/game_res/beta_live/output_20896750_f2b09f710d/client/",
+                    .base_url = "https://autopatchcn.juequling.com/game_res/beta_live/output_20911196_4297396931/client/",
                     .branch = "beta_live",
-                    .md5_files = "[{\"fileName\":\"res_version\",\"fileSize\":3244987,\"fileMD5\":\"1328034819739012490\"},{\"fileName\":\"audio_version\",\"fileSize\":75208,\"fileMD5\":\"10405453099362290339\"},{\"fileName\":\"base_revision\",\"fileSize\":19,\"fileMD5\":\"8502724189784340285\"}]",
-                    .res_revision = "20896750",
+                    .md5_files = "[{\"fileName\":\"res_version\",\"fileSize\":3244990,\"fileMD5\":\"9234785359024025806\"},{\"fileName\":\"audio_version\",\"fileSize\":75208,\"fileMD5\":\"10405453099362290339\"},{\"fileName\":\"base_revision\",\"fileSize\":19,\"fileMD5\":\"8502724189784340285\"}]",
+                    .res_revision = "20911196",
                 },
                 .silence_data = .{
-                    .base_url = "https://autopatchcn.juequling.com/design_data/beta_live/output_20896750_f2b09f710d/client_silence/",
+                    .base_url = "https://autopatchcn.juequling.com/design_data/beta_live/output_20911196_4297396931/client_silence/",
                     .md5_files = "[{\"fileName\":\"silence_version\",\"fileSize\":648,\"fileMD5\":\"14608327526133916900\"}]",
                     .silence_revision = "20893147",
                 },
@@ -27,7 +27,7 @@
                 .directory_overlayed = "client/StandaloneWindows64/oversea",
                 .base_revision_original = "output_20863416_c0ed4475cf",
                 .base_revision_overlayed = "output_19316624_6fdf21fa4c",
-                .last_revision_original = "output_20896750_f2b09f710d",
+                .last_revision_original = "output_20911196_4297396931",
                 .last_revision_overlayed = "output_19815450_204c0cf87e",
                 .audio_version_size = 96537,
                 .audio_version_md5 = "13653176947588411745",
