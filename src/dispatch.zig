@@ -47,7 +47,8 @@ pub const QueryGatewayResponseOptions = struct {
     arena: Allocator,
     region_name: []const u8,
     region_title: []const u8,
-    cdn: *const Configuration.Version.Cdn,
+    hotfix: *const Configuration.Version.Hotfix,
+    audio_overlay: *const ?Configuration.Version.AudioOverlay,
     client_secret_key: []const u8,
     public_url_prefix: []const u8,
     gateway: struct { ip: []const u8, port: u16 },
@@ -60,8 +61,8 @@ pub fn buildQueryGatewayResponse(
     defer scratch_arena_instance.deinit();
     const scratch_arena = scratch_arena_instance.allocator();
 
-    var cdn_conf_ext = options.cdn.hotfix;
-    if (options.cdn.audio_overlay) |*audio_overlay| {
+    var cdn_conf_ext = options.hotfix.*;
+    if (options.audio_overlay.*) |*audio_overlay| {
         try patchCdnHotfix(scratch_arena, &cdn_conf_ext, audio_overlay, options.public_url_prefix);
     }
 
@@ -86,8 +87,8 @@ pub fn buildQueryGatewayResponse(
 
 fn patchCdnHotfix(
     scratch_arena: Allocator,
-    hotfix: *Configuration.Version.Cdn.Hotfix,
-    overlay: *const Configuration.Version.Cdn.AudioOverlay,
+    hotfix: *Configuration.Version.Hotfix,
+    overlay: *const Configuration.Version.AudioOverlay,
     public_url_prefix: []const u8,
 ) Allocator.Error!void {
     const Md5FileEntry = struct {

@@ -204,7 +204,8 @@ pub fn main(init: process.Init.Minimal) !void {
         .region_name = "cecilia",
         .region_title = "Cecilia",
         .client_secret_key = client_secret_key,
-        .cdn = &conf.version.cdn,
+        .hotfix = &conf.version.hotfix,
+        .audio_overlay = &conf.version.audio_overlay,
         .public_url_prefix = public_url_prefix,
         .gateway = switch (gate_address) {
             .ip4 => |ip4| ip4: {
@@ -509,7 +510,7 @@ fn serveHttpRequest(io: Io, gpa: Allocator, scope: *const HttpRequestScope) !voi
 }
 
 fn serveGameResOverlay(scope: *const HttpRequestScope) !void {
-    const overlay = scope.server.conf.version.cdn.audio_overlay orelse
+    const overlay = scope.server.conf.version.audio_overlay orelse
         return scope.fail(.not_found);
 
     const request_path = scope.request.line.path;
