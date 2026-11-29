@@ -61,6 +61,7 @@ const template_tb_list: []const struct { []const u8, type } = &.{
     .{ "BattleEventConfigTemplateTb", BattleEventConfigTemplate },
     .{ "PlayTypeMappingTemplateTb", PlayTypeMappingTemplate },
     .{ "HadalZoneQuestTemplateTb", HadalZoneQuestTemplate },
+    .{ "ActivityBattleQuestTemplateTb", ActivityBattleQuestTemplate },
     .{ "BuddyBaseTemplateTb", BuddyBaseTemplate },
     .{ "BigScenePortalTemplateTb", BigScenePortalTemplate },
 };
@@ -684,6 +685,16 @@ const HadalZoneQuestTemplate = struct {
     const Fbs = struct {
         id: fbs.Int(u32),
         layer_id: fbs.Int(u32),
+    };
+};
+
+const ActivityBattleQuestTemplate = struct {
+    id: u32,
+    battle_event_id: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+        battle_event_id: fbs.Int(u32),
     };
 };
 

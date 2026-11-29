@@ -6,10 +6,12 @@ const Allocator = std.mem.Allocator;
 
 const cecilia = @import("cecilia.zig");
 const fatal = cecilia.cli.fatal;
+const templates = cecilia.templates;
 
 pub const defaults: Configuration = @import("defaults/cecilia.zon");
 
 version: Version,
+training_override: TrainingOverride,
 hadal: Hadal,
 client_secret_key: []const u8,
 gateway_initial_decrypt_vector: *const [4096]u8,
@@ -53,6 +55,29 @@ pub const Version = struct {
             audio_version_size: u64,
             audio_version_md5: []const u8,
         };
+    };
+};
+
+pub const TrainingOverride = union(enum) {
+    none: void,
+    combat_pause: CombatPause,
+
+    pub const CombatPause = struct {
+        revision: Revision,
+        /// Starts from one!
+        stage_index: u32,
+
+        pub const Revision = enum {
+            @"v2.3",
+            @"v3.1",
+        };
+
+        pub fn getQuestId(combat_pause: CombatPause) u32 {
+            return switch (combat_pause.revision) {
+                .@"v2.3" => 12680000 + combat_pause.stage_index,
+                .@"v3.1" => 12810000 + combat_pause.stage_index,
+            };
+        }
     };
 };
 
@@ -128,4 +153,20 @@ pub fn updateFromFileOrExit(
             .{options.path_cwd_relative},
         ),
     };
+
+    conf.verifyOrExit();
+}
+
+fn verifyOrExit(conf: *const Configuration) void {
+    switch (conf.training_override) {
+        .none => {},
+        .combat_pause => |combat_pause| {
+            const quest_id = combat_pause.getQuestId();
+            if (templates.ActivityBattleQuest.table.getByKey(quest_id) == null)
+                fatal(
+                    \\Combat pause revision {t} doesn't have stage with index {d}
+                    \\NOTE: stage indices start from `1`.
+                , .{ combat_pause.revision, combat_pause.stage_index });
+        },
+    }
 }

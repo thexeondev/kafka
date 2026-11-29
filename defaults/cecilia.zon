@@ -35,6 +35,17 @@
         },
     },
 
+    // Overrides the battle stage accessible through "VR Training".
+    //
+    // Available options:
+    // * `none` - keeps the default free training stage.
+    // * `combat_pause` - substitutes training with "photo event" stage,
+    //   requires specifying `revision` and `stage_index` parameters.
+    .training_override = .{ .combat_pause = .{
+        .revision = .@"v3.1",
+        .stage_index = 6,
+    } },
+
     .hadal = .{ .zones = .{
         .{ .entrance = .free_training, .id = 890011 },
         .{ .entrance = .hadal_zone_scheduled_1, .id = 620661 },

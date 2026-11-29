@@ -26,24 +26,67 @@ pub fn GetArchiveDataCsReq(session: Session(.GetArchiveDataCsReq)) !void {
 }
 
 pub fn StartTrainingQuestCsReq(session: Session(.StartTrainingQuestCsReq)) !void {
-    const request = try session.decodeBody();
+    var request = try session.decodeBody();
 
-    var avatar_info_list: protobuf.pack.AvatarInfoList = .empty;
+    var avatar_id_list_buffer: [3]u32 = undefined;
+    const avatar_id_list =
+        try request.avatar_id_list.toSlice(&avatar_id_list_buffer) orelse
+        return session.fail(.RET_AVATAR_PARAM_ERROR);
+
+    var dungeon_package_buffer: protobuf.pack.DungeonPackageBuffer = .init;
     var avatars = session.player.avatars();
-    while (avatars.next()) |avatar|
-        protobuf.pack.avatarInfo(avatar_info_list.addOneAssumeCapacity(), avatar);
+    var weapons = session.player.weapons();
+    var equipment = session.player.equipment();
+    const dungeon_package =
+        protobuf.pack.dungeonPackage(&dungeon_package_buffer, &avatars, &weapons, &equipment);
+
+    var avatar_unit_buffer: protobuf.pack.AvatarUnitInfoList = .empty;
+    const avatar_unit_list = buildAvatarUnitList(session.player, &avatar_unit_buffer, &.{
+        avatar_id_list,
+    }) orelse return session.fail(.RET_AVATAR_PARAM_ERROR);
+
+    const quest_type: u32 = switch (session.conf.training_override) {
+        .none => 0,
+        .combat_pause => 20,
+    };
+
+    const quest_id: u32 = switch (session.conf.training_override) {
+        .none => request.quest_id,
+        .combat_pause => |combat_pause| combat_pause.getQuestId(),
+    };
+
+    const scene_id: u32 = switch (session.conf.training_override) {
+        .none => 19800014,
+        .combat_pause => scene_id: {
+            const quest_template = templates.ActivityBattleQuest.table.getByKey(quest_id).?;
+            break :scene_id quest_template.battle_event_id;
+        },
+    };
+
+    const local_play_type: u32 = switch (session.conf.training_override) {
+        .none => 290,
+        .combat_pause => lpt: {
+            const battle_event = templates.BattleEventConfig.table.getByKey(scene_id).?;
+            break :lpt battle_event.local_play_type;
+        },
+    };
+
+    const play_type = templates.PlayTypeMapping.getByLocalPlayType(local_play_type) orelse
+        return session.fail(.RET_SCENE_NOT_RIGHT);
 
     try session.notify(protobuf.gen.EnterSceneScNotify, .{
         .scene = .{
             .scene_type = 3,
-            .scene_id = 19800014,
-            .local_play_type = 290,
-            .play_type_id = 19,
+            .scene_id = scene_id,
+            .local_play_type = local_play_type,
+            .play_type_id = play_type.id,
             .fight_scene_data = .{ .scene_reward = .{}, .scene_perform = .{} },
         },
         .dungeon = .{
-            .quest_id = request.quest_id,
-            .dungeon_package_info = .{ .avatar_list = avatar_info_list.items(.avatar_info) },
+            .quest_id = quest_id,
+            .quest_type = quest_type,
+            .dungeon_package_info = dungeon_package,
+            .avatar_list = avatar_unit_list,
         },
     });
 

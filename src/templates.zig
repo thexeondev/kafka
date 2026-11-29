@@ -455,6 +455,14 @@ pub const HadalZoneQuest = struct {
     }
 };
 
+pub const ActivityBattleQuest = struct {
+    pub const Table = TemplateTb(ActivityBattleQuest, "ActivityBattleQuestTemplateTb", .id);
+    pub const table: Table = .init();
+
+    id: u32,
+    battle_event_id: u32,
+};
+
 pub const BigScenePortal = struct {
     pub const Table = TemplateTb(BigScenePortal, "BigScenePortalTemplateTb", .id);
     pub const table: Table = .init();
