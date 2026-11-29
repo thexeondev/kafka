@@ -14,6 +14,8 @@ const PacketHead = protobuf.gen.PacketHead;
 const PlayerGetTokenCsReq = protobuf.gen.PlayerGetTokenCsReq;
 const PlayerGetTokenScRsp = protobuf.gen.PlayerGetTokenScRsp;
 
+const initial_decrypt_vector = @embedFile("assets/encryption/initial_vector.bin");
+
 const log = std.log.scoped(.@"cecilia::gateway");
 
 const Server = @import("root").Server;
@@ -207,7 +209,7 @@ fn handleFirstCommand(io: Io, server: *Server, connection: *const Connection) !C
         return error.UnexpectedFirstCommand;
     }
 
-    Command.xor(command.body, server.conf.gateway_initial_decrypt_vector);
+    Command.xor(command.body, initial_decrypt_vector);
     const request = try protobuf.decode(PlayerGetTokenCsReq.Decoded, command.body);
 
     const client_rand_key = rsa.decryptStringAsArray(
@@ -237,7 +239,7 @@ fn handleFirstCommand(io: Io, server: *Server, connection: *const Connection) !C
     var response_buffer: [1024]u8 = undefined;
     const response_size = try Command.encode(PlayerGetTokenScRsp, &response, .{
         .buffer = &response_buffer,
-        .decrypt_vector = server.conf.gateway_initial_decrypt_vector,
+        .decrypt_vector = initial_decrypt_vector,
         .head = .{},
     });
     try connection.writer_unbuffered.writeAll(response_buffer[0..response_size]);

@@ -19,6 +19,7 @@ const Configuration = cecilia.Configuration;
 const build_options = @import("build_options");
 
 const gateway = @import("main/gateway.zig");
+const client_secret_key = @embedFile("assets/encryption/client_secret_key.txt");
 
 var safe_allocator: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
 const build_mode_has_safety = switch (builtin.optimize) {
@@ -202,7 +203,7 @@ pub fn main(init: process.Init.Minimal) !void {
         .arena = arena,
         .region_name = "cecilia",
         .region_title = "Cecilia",
-        .client_secret_key = conf.client_secret_key,
+        .client_secret_key = client_secret_key,
         .cdn = &conf.version.cdn,
         .public_url_prefix = public_url_prefix,
         .gateway = switch (gate_address) {

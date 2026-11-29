@@ -13,8 +13,6 @@ pub const defaults: Configuration = @import("defaults/cecilia.zon");
 version: Version,
 training_override: TrainingOverride,
 hadal: Hadal,
-client_secret_key: []const u8,
-gateway_initial_decrypt_vector: *const [4096]u8,
 
 pub const Version = struct {
     tag: []const u8,

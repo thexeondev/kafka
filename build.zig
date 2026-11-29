@@ -63,6 +63,8 @@ pub fn build(b: *Build) !void {
             .imports = &.{.{ .name = "cecilia", .module = module }},
         }),
     });
+    importFile(b, exe.root_module, "assets/encryption/client_secret_key.txt");
+    importFile(b, exe.root_module, "assets/encryption/initial_vector.bin");
     b.installArtifact(exe);
 
     const exe_options = b.addOptions();
