@@ -54667,7 +54667,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"control_guise_avatar_id": u32 = 0,
             @"KEOLFDNFJGB": bool = false,
             @"IFCNJGENENK": u32 = 0,
-            @"CJMBAOGKHCL": u32 = 0,
+            @"combat_avatar_id": u32 = 0,
             pub const xor_by_field = struct {
                 pub const @"HBBKFOOJLIC": u31 = 10932;
                 pub const @"name_change_times": u31 = 5178;
@@ -54681,7 +54681,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"control_avatar_id": u31 = 9218;
                 pub const @"control_guise_avatar_id": u31 = 15184;
                 pub const @"IFCNJGENENK": u31 = 7212;
-                pub const @"CJMBAOGKHCL": u31 = 7959;
+                pub const @"combat_avatar_id": u31 = 7959;
             };
             pub const oneof_by_field = struct {
             };
@@ -54704,7 +54704,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"control_guise_avatar_id" = 457,
                 @"KEOLFDNFJGB" = 1150,
                 @"IFCNJGENENK" = 1205,
-                @"CJMBAOGKHCL" = 1919,
+                @"combat_avatar_id" = 1919,
                 _,
             };
             pub const Decoded = struct {
@@ -54728,7 +54728,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"control_guise_avatar_id": u32 = 0,
                 @"KEOLFDNFJGB": bool = false,
                 @"IFCNJGENENK": u32 = 0,
-                @"CJMBAOGKHCL": u32 = 0,
+                @"combat_avatar_id": u32 = 0,
             };
             pub const encoding_by_field = struct {
                 pub const @"HBBKFOOJLIC": Encoding = .normal;
@@ -54749,7 +54749,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"control_guise_avatar_id": Encoding = .normal;
                 pub const @"KEOLFDNFJGB": Encoding = .normal;
                 pub const @"IFCNJGENENK": Encoding = .normal;
-                pub const @"CJMBAOGKHCL": Encoding = .normal;
+                pub const @"combat_avatar_id": Encoding = .normal;
             };
         };
         pub const IEHDEHHOICF = struct {
