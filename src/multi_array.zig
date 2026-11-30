@@ -1,7 +1,7 @@
 const std = @import("std");
 const assert = std.debug.assert;
 
-pub fn BoundedMultiArray(comptime Struct: type, comptime capacity: u32) type {
+pub fn Bounded(comptime Struct: type, comptime capacity: u32) type {
     const struct_info = @typeInfo(Struct).@"struct";
 
     return struct {
