@@ -87,5 +87,25 @@ pub fn Bounded(comptime Struct: type, comptime capacity: u32) type {
             if (count > capacity) return error.CapacityExceeded;
             list.count = count;
         }
+
+        pub fn slice(list: *List) Slice(Struct) {
+            var result: Slice(Struct) = undefined;
+            inline for (struct_info.field_names) |field_name| {
+                @field(result, field_name) = @field(list.arrays, field_name)[0..list.count];
+            }
+
+            return result;
+        }
     };
+}
+
+pub fn Slice(comptime Struct: type) type {
+    const struct_info = @typeInfo(Struct).@"struct";
+    var slice_types: [struct_info.field_types.len]type = undefined;
+
+    inline for (&slice_types, struct_info.field_types) |*SliceType, ItemType| {
+        SliceType.* = []ItemType;
+    }
+
+    return @Struct(.auto, null, struct_info.field_names, &slice_types, &@splat(.{}));
 }
