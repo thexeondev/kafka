@@ -1,7 +1,13 @@
 pub const SettingsType = enum(u32) {
     keyboard = 4,
     mouse = 5,
-    _,
+
+    pub fn KeyEnum(comptime settings_type: SettingsType) type {
+        return switch (settings_type) {
+            .keyboard => KeyboardKey,
+            .mouse => MouseButton,
+        };
+    }
 };
 
 pub const LogicButtonInputType = enum(u32) {

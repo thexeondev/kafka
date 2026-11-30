@@ -535,26 +535,26 @@ pub fn init(arena: Allocator, name_map: *const NameMap, player: *Storage) Alloca
 
     const keyboard_keys = try arena.alloc(
         Keymap.Keyboard,
-        player.system_settings.keyboard_keymap.list.count,
+        player.system_settings.keymaps.keyboard.count,
     );
     for (
         keyboard_keys,
-        player.system_settings.keyboard_keymap.list.items(.key),
-        player.system_settings.keyboard_keymap.list.items(.input),
+        player.system_settings.keymaps.keyboard.items(.key),
+        player.system_settings.keymaps.keyboard.items(.input),
     ) |*keymap, key, input| {
-        keymap.* = .{ .key = key, .action = input };
+        keymap.* = .{ .key = @fromBackingInt(key), .action = input };
     }
 
     const mouse_buttons = try arena.alloc(
         Keymap.Mouse,
-        player.system_settings.mouse_keymap.list.count,
+        player.system_settings.keymaps.mouse.count,
     );
     for (
         mouse_buttons,
-        player.system_settings.mouse_keymap.list.items(.key),
-        player.system_settings.mouse_keymap.list.items(.input),
+        player.system_settings.keymaps.mouse.items(.key),
+        player.system_settings.keymaps.mouse.items(.input),
     ) |*keymap, key, input| {
-        keymap.* = .{ .button = key, .action = input };
+        keymap.* = .{ .button = @fromBackingInt(key), .action = input };
     }
 
     return .{
@@ -751,8 +751,10 @@ pub fn pack(
         },
         .big_scene = big_scene,
         .system_settings = .{
-            .keyboard_keymap = .empty,
-            .mouse_keymap = .empty,
+            .keymaps = .{
+                .keyboard = .empty,
+                .mouse = .empty,
+            },
         },
     };
 
@@ -893,13 +895,23 @@ pub fn pack(
     }
 
     for (zon.keymap.keyboard) |keymap| {
-        if (!player.system_settings.keyboard_keymap.put(keymap.key, keymap.action))
-            return diag.fail(.keyboard_keymap_duplicated, keymap);
+        player.system_settings.keymaps.keyboard.append(.{
+            .input = keymap.action,
+            .key = @backingInt(keymap.key),
+        }) catch |err| switch (err) {
+            // TODO: we're not really checking for duplicates.
+            error.NoSpaceLeft => return diag.fail(.keyboard_keymap_duplicated, keymap),
+        };
     }
 
     for (zon.keymap.mouse) |keymap| {
-        if (!player.system_settings.mouse_keymap.put(keymap.button, keymap.action))
-            return diag.fail(.mouse_keymap_duplicated, keymap);
+        player.system_settings.keymaps.mouse.append(.{
+            .input = keymap.action,
+            .key = @backingInt(keymap.button),
+        }) catch |err| switch (err) {
+            // TODO: we're not really checking for duplicates.
+            error.NoSpaceLeft => return diag.fail(.mouse_keymap_duplicated, keymap),
+        };
     }
 
     return player;

@@ -27,6 +27,7 @@ const cecilia = @import("../cecilia.zig");
 const Player = cecilia.Player;
 const client = cecilia.client;
 const templates = cecilia.templates;
+const multi_array = cecilia.multi_array;
 const BoundedMultiArray = cecilia.BoundedMultiArray;
 
 comptime {
@@ -606,51 +607,22 @@ pub const BigScene = extern struct {
 };
 
 pub const SystemSettings = struct {
-    keyboard_keymap: KeyboardKeymap,
-    mouse_keymap: MouseKeymap,
+    keymaps: Keymaps,
 
-    pub const KeyboardKeymap = Keymap(client.KeyboardKey);
-    pub const MouseKeymap = Keymap(client.MouseButton);
+    pub const Keymaps = struct {
+        keyboard: multi_array.Bounded(Entry, keyboard_count_max),
+        mouse: multi_array.Bounded(Entry, mouse_count_max),
 
-    pub fn Keymap(comptime Key: type) type {
-        return struct {
-            list: BoundedMultiArray(struct {
-                key: Key,
-                input: client.LogicButtonInputType,
-            }, capacity),
+        pub const keyboard_count_max = @typeInfo(client.KeyboardKey).@"enum".field_names.len;
+        pub const mouse_count_max = @typeInfo(client.MouseButton).@"enum".field_names.len;
 
-            pub const empty: @This() = .{ .list = .empty };
-
-            pub const capacity: u32 = @intCast(@typeInfo(Key).@"enum".field_names.len);
-
-            pub fn put(
-                key_map: *@This(),
-                key: Key,
-                input: client.LogicButtonInputType,
-            ) bool {
-                if (mem.findScalar(
-                    Key,
-                    key_map.list.items(.key),
-                    key,
-                ) != null)
-                    return false;
-
-                if (mem.findScalar(
-                    client.LogicButtonInputType,
-                    key_map.list.items(.input),
-                    input,
-                ) != null)
-                    return false;
-
-                key_map.list.appendAssumeCapacity(.{
-                    .key = key,
-                    .input = input,
-                });
-
-                return true;
-            }
+        pub const Entry = struct {
+            input: client.LogicButtonInputType,
+            key: i32,
         };
-    }
+
+        pub const Any = multi_array.Slice(Entry);
+    };
 };
 
 pub const GlobalFlags = packed struct(u8) {
@@ -684,8 +656,10 @@ pub fn initDefaults(storage: *Storage) void {
             .lineup_avatars = @splat(.none),
         },
         .system_settings = .{
-            .keyboard_keymap = .empty,
-            .mouse_keymap = .empty,
+            .keymaps = .{
+                .keyboard = .empty,
+                .mouse = .empty,
+            },
         },
         .global_flags = .{
             .camera_master_mode = false,
@@ -873,8 +847,8 @@ pub fn saveToFile(storage: *Storage, io: Io, dir: Io.Dir, sub_path: []const u8) 
         .weapon_uid_counter = storage.weapon_uid_counter,
         .equipment_count = storage.equipment.count,
         .equipment_uid_counter = storage.equipment_uid_counter,
-        .keyboard_keymap_count = storage.system_settings.keyboard_keymap.list.count,
-        .mouse_keymap_count = storage.system_settings.mouse_keymap.list.count,
+        .keyboard_keymap_count = storage.system_settings.keymaps.keyboard.count,
+        .mouse_keymap_count = storage.system_settings.keymaps.mouse.count,
     };
 
     vecs.appendAssumeCapacity(@ptrCast(&header));
@@ -890,10 +864,10 @@ pub fn saveToFile(storage: *Storage, io: Io, dir: Io.Dir, sub_path: []const u8) 
     vecs.appendAssumeCapacity(@ptrCast(&storage.role));
     vecs.appendAssumeCapacity(@ptrCast(&storage.time));
     vecs.appendAssumeCapacity(@ptrCast(&storage.big_scene));
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keyboard_keymap.list.items(.key)));
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keyboard_keymap.list.items(.input)));
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.key)));
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.input)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.keyboard.items(.key)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.keyboard.items(.input)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.mouse.items(.key)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.mouse.items(.input)));
     vecs.appendAssumeCapacity(@ptrCast(&storage.global_flags));
 
     var af = try dir.createFileAtomic(io, sub_path, .{ .replace = true });
@@ -1050,23 +1024,23 @@ pub fn loadFromFile(
     vecs.appendAssumeCapacity(@ptrCast(&storage.time));
     vecs.appendAssumeCapacity(@ptrCast(&storage.big_scene));
 
-    storage.system_settings.keyboard_keymap.list.setCount(header.keyboard_keymap_count) catch
+    storage.system_settings.keymaps.keyboard.setCount(header.keyboard_keymap_count) catch
         return diag.fail(.limit_exceeded, .{
             .name = "keyboard keymap",
-            .limit = SystemSettings.KeyboardKeymap.capacity,
+            .limit = SystemSettings.Keymaps.keyboard_count_max,
             .encountered = header.keyboard_keymap_count,
         });
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keyboard_keymap.list.items(.key)));
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keyboard_keymap.list.items(.input)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.keyboard.items(.key)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.keyboard.items(.input)));
 
-    storage.system_settings.mouse_keymap.list.setCount(header.mouse_keymap_count) catch
+    storage.system_settings.keymaps.mouse.setCount(header.mouse_keymap_count) catch
         return diag.fail(.limit_exceeded, .{
             .name = "mouse keymap",
-            .limit = SystemSettings.MouseKeymap.capacity,
+            .limit = SystemSettings.Keymaps.mouse_count_max,
             .encountered = header.mouse_keymap_count,
         });
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.key)));
-    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.input)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.mouse.items(.key)));
+    vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keymaps.mouse.items(.input)));
 
     vecs.appendAssumeCapacity(@ptrCast(&storage.global_flags));
 

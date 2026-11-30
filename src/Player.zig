@@ -5,6 +5,7 @@ sync: Sync,
 
 const Player = @This();
 const std = @import("std");
+const mem = std.mem;
 const assert = std.debug.assert;
 const ArrayList = std.ArrayList;
 
@@ -18,6 +19,8 @@ const pack = cecilia.protobuf.pack;
 const features = cecilia.protobuf.features;
 const battle = cecilia.battle;
 const assets = cecilia.assets;
+const client = cecilia.client;
+const multi_array = cecilia.multi_array;
 
 pub const Sync = struct {
     needs_player_sync_notify: bool,
@@ -744,6 +747,81 @@ pub fn toggleCameraMasterMode(player: *Player, enabled: bool) void {
         player.sync.needs_player_sync_notify = true;
         player.sync.camera_master_mode_toggled = true;
         player.storage.global_flags.camera_master_mode = enabled;
+    }
+}
+
+pub fn keymapCountByType(settings_type: client.SettingsType) u32 {
+    switch (settings_type) {
+        inline else => |settings_type_comptime| {
+            return @field(
+                Storage.SystemSettings.Keymaps,
+                @tagName(settings_type_comptime) ++ "_count_max",
+            );
+        },
+    }
+}
+
+pub const KeymapBuilder = struct {
+    type: client.SettingsType,
+    buffer: multi_array.Bounded(Storage.SystemSettings.Keymaps.Entry, buffer_size),
+
+    const buffer_size = @max(
+        Storage.SystemSettings.Keymaps.keyboard_count_max,
+        Storage.SystemSettings.Keymaps.mouse_count_max,
+    );
+
+    pub fn put(kb: *KeymapBuilder, input_int: u32, key: i32) bool {
+        const input = std.enums.fromInt(client.LogicButtonInputType, input_int) orelse
+            return false;
+
+        switch (kb.type) {
+            inline else => |settings_type_comptime| {
+                const KeyEnum = settings_type_comptime.KeyEnum();
+                if (std.enums.fromInt(KeyEnum, key) == null)
+                    return false;
+            },
+        }
+
+        if (mem.findScalar(client.LogicButtonInputType, kb.buffer.items(.input), input) != null)
+            return false;
+
+        if (mem.findScalar(i32, kb.buffer.items(.key), key) != null)
+            return false;
+
+        kb.buffer.appendAssumeCapacity(.{ .input = input, .key = key });
+        return true;
+    }
+};
+
+pub fn updateKeymap(player: *Player, kb: *KeymapBuilder) void {
+    player.needs_save = true;
+
+    switch (kb.type) {
+        inline else => |settings_type_comptime| {
+            const list = &@field(player.storage.system_settings.keymaps, @tagName(settings_type_comptime));
+            list.setCount(kb.buffer.count) catch |err| switch (err) {
+                error.CapacityExceeded => unreachable,
+            };
+
+            @memcpy(list.items(.input), kb.buffer.items(.input));
+            @memcpy(list.items(.key), kb.buffer.items(.key));
+        },
+    }
+}
+
+pub fn getKeymapByType(
+    player: *Player,
+    settings_type: client.SettingsType,
+) Storage.SystemSettings.Keymaps.Any {
+    switch (settings_type) {
+        inline else => |settings_type_comptime| {
+            const list = &@field(
+                player.storage.system_settings.keymaps,
+                @tagName(settings_type_comptime),
+            );
+
+            return list.slice();
+        },
     }
 }
 

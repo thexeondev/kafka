@@ -17,49 +17,46 @@ pub fn VideoGetInfoCsReq(session: Session(.VideoGetInfoCsReq)) !void {
 
 pub fn GetSystemSettingsCsReq(session: Session(.GetSystemSettingsCsReq)) !void {
     const request = try session.decodeBody();
-    const settings = &session.player.storage.system_settings;
 
-    const keyboard_keymap_capacity = Player.Storage.SystemSettings.KeyboardKeymap.capacity;
-    var keyboard_keymap_buffer: [keyboard_keymap_capacity]protobuf.KeyValue(u32, i32) = undefined;
-    var keyboard_keymap: ArrayList(protobuf.KeyValue(u32, i32)) =
-        .initBuffer(&keyboard_keymap_buffer);
-    for (
-        settings.keyboard_keymap.list.items(.input),
-        settings.keyboard_keymap.list.items(.key),
-    ) |input, key| {
-        keyboard_keymap.appendAssumeCapacity(.{
-            .key = @backingInt(input),
-            .value = @backingInt(key),
-        });
+    const keymap_types: []const client.SettingsType = &.{
+        .keyboard,
+        .mouse,
+    };
+
+    comptime var keymap_buffer_size: u32 = 0;
+    inline for (keymap_types) |keymap_type| {
+        keymap_buffer_size += comptime Player.keymapCountByType(keymap_type);
     }
 
-    const mouse_keymap_capacity = Player.Storage.SystemSettings.MouseKeymap.capacity;
-    var mouse_keymap_buffer: [mouse_keymap_capacity]protobuf.KeyValue(u32, i32) = undefined;
-    var mouse_keymap: ArrayList(protobuf.KeyValue(u32, i32)) =
-        .initBuffer(&mouse_keymap_buffer);
-    for (
-        settings.mouse_keymap.list.items(.input),
-        settings.mouse_keymap.list.items(.key),
-    ) |input, key| {
-        mouse_keymap.appendAssumeCapacity(.{
-            .key = @backingInt(input),
-            .value = @backingInt(key),
-        });
+    var keymap_buffer: [keymap_buffer_size]protobuf.KeyValue(u32, i32) = undefined;
+    var keymap_list: ArrayList(protobuf.KeyValue(u32, i32)) = .initBuffer(&keymap_buffer);
+
+    var input_settings_map: [keymap_types.len]protobuf.KeyValue(u32, gen.InputSettings) =
+        undefined;
+
+    for (&input_settings_map, keymap_types) |*input_settings_kv, keymap_type| {
+        const count_max = Player.keymapCountByType(keymap_type);
+        const buffer = keymap_list.addManyAsSliceAssumeCapacity(count_max);
+        var list: ArrayList(protobuf.KeyValue(u32, i32)) = .initBuffer(buffer);
+
+        const keymap = session.player.getKeymapByType(keymap_type);
+        for (keymap.input, keymap.key) |input, key| {
+            list.appendAssumeCapacity(.{
+                .key = @backingInt(input),
+                .value = key,
+            });
+        }
+
+        input_settings_kv.* = .{
+            .key = @backingInt(keymap_type),
+            .value = .{ .input_key_map = list.items },
+        };
     }
 
     return session.respond(.{
         .type = request.type,
         .system_settings = .{
-            .input_settings_map = &.{
-                .{
-                    .key = @backingInt(client.SettingsType.keyboard),
-                    .value = .{ .input_key_map = keyboard_keymap.items },
-                },
-                .{
-                    .key = @backingInt(client.SettingsType.mouse),
-                    .value = .{ .input_key_map = mouse_keymap.items },
-                },
-            },
+            .input_settings_map = &input_settings_map,
         },
     });
 }
@@ -165,49 +162,27 @@ pub fn ModSystemSettingsCsReq(session: Session(.ModSystemSettingsCsReq)) !void {
     const log = std.log.scoped(.ModSystemSettingsCsReq);
     var request = try session.decodeBody();
 
-    if (request.input_settings) |*input_settings| {
-        const settings_type: client.SettingsType = @fromBackingInt(request.type);
-        switch (settings_type) {
-            _ => log.debug("unknown type: {d}", .{request.type}),
-            .keyboard => {
-                var keymap: Player.Storage.SystemSettings.KeyboardKeymap = .empty;
-                while (try input_settings.input_key_map.next()) |kv| {
-                    if (kv.value == -1) continue;
+    if (request.input_settings) |*input_settings| modify_input_settings: {
+        const settings_type = std.enums.fromInt(client.SettingsType, request.type) orelse {
+            log.debug("unknown type: {d}", .{request.type});
+            break :modify_input_settings;
+        };
 
-                    const input = std.enums.fromInt(client.LogicButtonInputType, kv.key) orelse
-                        return session.fail(.RET_INVALID_REQUEST_DATA);
+        var builder: Player.KeymapBuilder = .{
+            .type = settings_type,
+            .buffer = .empty,
+        };
 
-                    const key = std.enums.fromInt(client.KeyboardKey, kv.value) orelse
-                        return session.fail(.RET_INVALID_REQUEST_DATA);
+        while (try input_settings.input_key_map.next()) |kv| {
+            if (kv.value == -1) continue; // unbound key
 
-                    if (!keymap.put(key, input)) {
-                        log.debug("duplicated keyboard keymap entry {any}", .{kv});
-                        return session.fail(.RET_INVALID_REQUEST_DATA);
-                    }
-                }
-
-                session.player.updateKeyboardKeymap(keymap);
-            },
-            .mouse => {
-                var keymap: Player.Storage.SystemSettings.MouseKeymap = .empty;
-                while (try input_settings.input_key_map.next()) |kv| {
-                    if (kv.value == -1) continue;
-
-                    const input = std.enums.fromInt(client.LogicButtonInputType, kv.key) orelse
-                        return session.fail(.RET_INVALID_REQUEST_DATA);
-
-                    const key = std.enums.fromInt(client.MouseButton, kv.value) orelse
-                        return session.fail(.RET_INVALID_REQUEST_DATA);
-
-                    if (!keymap.put(key, input)) {
-                        log.debug("duplicated mouse keymap entry {any}", .{kv});
-                        return session.fail(.RET_INVALID_REQUEST_DATA);
-                    }
-                }
-
-                session.player.updateMouseKeymap(keymap);
-            },
+            if (!builder.put(kv.key, kv.value)) {
+                log.debug("invalid or duplicated {t} keymap entry: {any}", .{ settings_type, kv });
+                return session.fail(.RET_INVALID_REQUEST_DATA);
+            }
         }
+
+        session.player.updateKeymap(&builder);
     }
 
     return session.success();
