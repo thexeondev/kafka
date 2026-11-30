@@ -28,6 +28,7 @@ pub const Sync = struct {
     big_scene_team_replaced: ?struct {
         prev: BigSceneTeam,
     },
+    camera_master_mode_toggled: bool,
 
     pub const Scene = struct {
         reload_hall_scene: bool,
@@ -51,6 +52,7 @@ pub const Sync = struct {
         .avatar_list = .empty,
         .control_guise_avatar_changed = false,
         .big_scene_team_replaced = null,
+        .camera_master_mode_toggled = false,
         .buffers = .{
             .big_scene_avatar_minimal = undefined,
             .big_scene_avatar_team = .empty,
@@ -732,6 +734,19 @@ pub fn replaceBigSceneTeam(player: *Player, new_team: BigSceneTeam) void {
     }
 }
 
+pub fn isCameraMasterModeEnabled(player: *const Player) bool {
+    return player.storage.global_flags.camera_master_mode;
+}
+
+pub fn toggleCameraMasterMode(player: *Player, enabled: bool) void {
+    if (player.storage.global_flags.camera_master_mode != enabled) {
+        player.needs_save = true;
+        player.sync.needs_player_sync_notify = true;
+        player.sync.camera_master_mode_toggled = true;
+        player.storage.global_flags.camera_master_mode = enabled;
+    }
+}
+
 pub fn buildPlayerSyncScNotify(player: *Player) ?gen.PlayerSyncScNotify {
     if (!player.sync.needs_player_sync_notify) return null;
 
@@ -807,6 +822,13 @@ pub fn buildPlayerSyncScNotify(player: *Player) ?gen.PlayerSyncScNotify {
             .scene_avatar_list = scene_avatar_list.items,
             .cur_scene_avatar_list = player.sync.buffers.big_scene_avatar_team.items(.info),
             .is_team_replaced = true,
+        };
+    }
+
+    if (features.photo_camera_sync and player.sync.camera_master_mode_toggled) {
+        if (notify.misc == null) notify.misc = .{};
+        notify.misc.?.photo_camera = .{
+            .master_mode = player.storage.global_flags.camera_master_mode,
         };
     }
 

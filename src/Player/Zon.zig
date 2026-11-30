@@ -17,6 +17,7 @@ const Storage = cecilia.Player.Storage;
 role: Role,
 main_city: MainCity,
 time: Time,
+global_flags: GlobalFlags,
 big_scene: BigScene,
 keymap: Keymap,
 avatars: []Avatar,
@@ -46,6 +47,10 @@ const name_by_player_role_avatar: std.EnumArray(Storage.Role.Avatar, []const u8)
 pub const Time = struct {
     day: Player.Time.Day,
     period: Player.Time.Period,
+};
+
+pub const GlobalFlags = packed struct {
+    camera_master_mode: bool,
 };
 
 pub const BigScene = struct {
@@ -556,6 +561,9 @@ pub fn init(arena: Allocator, name_map: *const NameMap, player: *Storage) Alloca
         .role = role,
         .main_city = main_city,
         .time = time,
+        .global_flags = .{
+            .camera_master_mode = player.global_flags.camera_master_mode,
+        },
         .big_scene = .{
             .current_floor = if (player.big_scene.cur_floor_id.unwrap()) |floor_id|
                 .{
@@ -737,6 +745,9 @@ pub fn pack(
         .time = .{
             .day = @backingInt(zon.time.day),
             .period = @backingInt(zon.time.period),
+        },
+        .global_flags = .{
+            .camera_master_mode = zon.global_flags.camera_master_mode,
         },
         .big_scene = big_scene,
         .system_settings = .{

@@ -11,6 +11,7 @@ main_city: MainCity,
 role: Role,
 time: Time,
 big_scene: BigScene,
+global_flags: GlobalFlags,
 
 const Storage = @This();
 
@@ -47,7 +48,7 @@ pub const Header = extern struct {
         assert(hasUniqueRepresentation(@This()));
     }
 
-    pub const current_version: u32 = 14;
+    pub const current_version: u32 = 15;
 };
 
 fn OptionalInt(comptime Int: type, comptime none_value: Int) type {
@@ -652,6 +653,11 @@ pub const SystemSettings = struct {
     }
 };
 
+pub const GlobalFlags = packed struct(u8) {
+    camera_master_mode: bool,
+    _: u7 = 0,
+};
+
 pub fn initDefaults(storage: *Storage) void {
     storage.* = .{
         .avatars = .empty,
@@ -680,6 +686,9 @@ pub fn initDefaults(storage: *Storage) void {
         .system_settings = .{
             .keyboard_keymap = .empty,
             .mouse_keymap = .empty,
+        },
+        .global_flags = .{
+            .camera_master_mode = false,
         },
     };
 
@@ -854,7 +863,7 @@ pub fn addRandomEquipment(
 }
 
 pub fn saveToFile(storage: *Storage, io: Io, dir: Io.Dir, sub_path: []const u8) !void {
-    var vecs_buffer: [17][]const u8 = undefined;
+    var vecs_buffer: [18][]const u8 = undefined;
     var vecs: std.ArrayList([]const u8) = .initBuffer(&vecs_buffer);
 
     const header: Header = .{
@@ -885,6 +894,7 @@ pub fn saveToFile(storage: *Storage, io: Io, dir: Io.Dir, sub_path: []const u8) 
     vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.keyboard_keymap.list.items(.input)));
     vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.key)));
     vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.input)));
+    vecs.appendAssumeCapacity(@ptrCast(&storage.global_flags));
 
     var af = try dir.createFileAtomic(io, sub_path, .{ .replace = true });
     defer af.deinit(io);
@@ -1016,7 +1026,7 @@ pub fn loadFromFile(
             .encountered = header.equipment_count,
         });
 
-    var vecs_buffer: [16][]u8 = undefined;
+    var vecs_buffer: [17][]u8 = undefined;
     var vecs: std.ArrayList([]u8) = .initBuffer(&vecs_buffer);
 
     storage.avatars.count = header.avatar_count;
@@ -1057,6 +1067,8 @@ pub fn loadFromFile(
         });
     vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.key)));
     vecs.appendAssumeCapacity(@ptrCast(storage.system_settings.mouse_keymap.list.items(.input)));
+
+    vecs.appendAssumeCapacity(@ptrCast(&storage.global_flags));
 
     file_reader.interface.readVecAll(vecs.items) catch |err| switch (err) {
         error.EndOfStream => return diag.fileSystem(error.EarlyEos),

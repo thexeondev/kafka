@@ -35,6 +35,10 @@ pub const big_scene_group_members: bool =
 pub const photo_camera_data: bool =
     @hasDecl(gen, "PhotoCameraData");
 
+pub const photo_camera_sync: bool =
+    @hasDecl(gen, "MiscSync") and
+    @hasDecl(gen, "PhotoCameraSync");
+
 pub const camera_stickers: bool =
     @hasDecl(gen, "CameraStickersInfo");
 

@@ -111,7 +111,9 @@ pub fn GetMiscDataCsReq(session: Session(.GetMiscDataCsReq)) !void {
 
     var buffers: MiscBuffers = undefined;
     if (features.photo_camera_data) {
-        var photo_camera: gen.PhotoCameraData = .{};
+        var photo_camera: gen.PhotoCameraData = .{
+            .master_mode = session.player.isCameraMasterModeEnabled(),
+        };
 
         if (features.camera_stickers) {
             var camera_stickers: ArrayList(gen.CameraStickersInfo) =
@@ -208,5 +210,11 @@ pub fn ModSystemSettingsCsReq(session: Session(.ModSystemSettingsCsReq)) !void {
         }
     }
 
+    return session.success();
+}
+
+pub fn CameraMasterModeToggleCsReq(session: Session(.CameraMasterModeToggleCsReq)) !void {
+    const request = try session.decodeBody();
+    session.player.toggleCameraMasterMode(request.master_mode);
     return session.success();
 }
