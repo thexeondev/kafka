@@ -1,9 +1,9 @@
 //! Player representation for the long-term on-disk storage.
 
-avatars: BoundedMultiArray(Avatar, Avatar.count_max),
-weapons: BoundedMultiArray(Weapon.KeyValue, Weapon.count_max),
+avatars: multi_array.Bounded(Avatar, Avatar.count_max),
+weapons: multi_array.Bounded(Weapon.KeyValue, Weapon.count_max),
 weapon_uid_counter: u32,
-equipment: BoundedMultiArray(Equipment.KeyValue, Equipment.count_max),
+equipment: multi_array.Bounded(Equipment.KeyValue, Equipment.count_max),
 equipment_uid_counter: u32,
 system_settings: SystemSettings,
 // TODO: these 4 can be merged into a single struct so that they use a single buffer for save/load.
@@ -28,7 +28,6 @@ const Player = cecilia.Player;
 const client = cecilia.client;
 const templates = cecilia.templates;
 const multi_array = cecilia.multi_array;
-const BoundedMultiArray = cecilia.BoundedMultiArray;
 
 comptime {
     if (builtin.target.cpu.arch.endian() != .little)

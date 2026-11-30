@@ -21,9 +21,6 @@ pub const client = @import("client.zig");
 
 pub const session = @import("session.zig");
 
-/// Deprecated; use `multi_array.Bounded`.
-pub const BoundedMultiArray = multi_array.Bounded;
-
 pub fn Session(comptime message_name_literal: @EnumLiteral()) type {
     return *session.Typed(message_name_literal);
 }

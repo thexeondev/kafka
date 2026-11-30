@@ -7,8 +7,8 @@ const battle = cecilia.battle;
 const protobuf = cecilia.protobuf;
 const gen = cecilia.protobuf.gen;
 const templates = cecilia.templates;
+const multi_array = cecilia.multi_array;
 const Configuration = cecilia.Configuration;
-const BoundedMultiArray = cecilia.BoundedMultiArray;
 
 const Skill = enum(u8) {
     common_attack = 0,
@@ -36,7 +36,7 @@ const skills: [@typeInfo(Skill).@"enum".field_names.len]gen.AvatarSkillLevel = s
     break :skills array;
 };
 
-pub const AvatarInfoList = BoundedMultiArray(struct {
+pub const AvatarInfoList = multi_array.Bounded(struct {
     avatar_info: gen.AvatarInfo,
     dressed_equip_buffer: [Player.Storage.Avatar.equipment_count]gen.DressedEquip,
     mindscape_tab_state: [Player.Storage.Avatar.Mindscape.unlocked_max]bool,
@@ -98,7 +98,7 @@ pub fn weaponInfo(
     };
 }
 
-pub const EquipInfoList = BoundedMultiArray(struct {
+pub const EquipInfoList = multi_array.Bounded(struct {
     equip_info: gen.EquipInfo,
     main_property: gen.EquipProperty,
     sub_properties_buffer: [Player.Storage.Equipment.Property.sub_count]gen.EquipProperty,
@@ -140,7 +140,7 @@ pub const HallOptions = struct {
 };
 
 pub const HallBuffer = struct {
-    npcs: BoundedMultiArray(struct {
+    npcs: multi_array.Bounded(struct {
         npc_info: if (protobuf.features.hall_npcs) gen.NpcInfo else void,
         interact_info: if (protobuf.features.hall_npcs) protobuf.KeyValue(u32, gen.InteractInfo) else void,
         interact_target: if (protobuf.features.hall_npcs) gen.InteractTarget else void,
@@ -236,7 +236,7 @@ pub fn selfBasicInfo(player: *Player) gen.SelfBasicInfo {
     };
 }
 
-pub const AvatarUnitInfoList = BoundedMultiArray(struct {
+pub const AvatarUnitInfoList = multi_array.Bounded(struct {
     info: gen.AvatarUnitInfo,
     properties_buffer: [battle.Property.count]protobuf.KeyValue(u32, i32),
 }, Player.Storage.Avatar.count_max);
@@ -261,7 +261,7 @@ pub fn avatarUnitInfo(
     };
 }
 
-pub const HadalEntranceList = BoundedMultiArray(struct {
+pub const HadalEntranceList = multi_array.Bounded(struct {
     info: gen.HadalEntranceInfo,
     layers_buffer: [10]gen.LayerRecord,
 }, Configuration.Hadal.EntranceId.count);
@@ -378,7 +378,7 @@ pub fn dungeonPackage(
     };
 }
 
-pub const BattleDataRecordMap = BoundedMultiArray(struct {
+pub const BattleDataRecordMap = multi_array.Bounded(struct {
     record_key_value: protobuf.KeyValue(u32, protobuf.gen.BattleDataRecord),
     avatar_member_buffer: [3]protobuf.gen.BattleRecordMemberData,
 }, 2);
@@ -436,7 +436,7 @@ pub fn bigSceneAvatarInfoMinimal(
     };
 }
 
-pub const BigSceneAvatarList = BoundedMultiArray(struct {
+pub const BigSceneAvatarList = multi_array.Bounded(struct {
     info: if (protobuf.features.big_scene_avatars) gen.BigSceneAvatarInfo else void,
     properties_buffer: [battle.Property.count]protobuf.KeyValue(u32, i32),
 }, Player.BigSceneTeam.lineup_avatar_max);
