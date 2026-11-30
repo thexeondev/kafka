@@ -31,3 +31,18 @@ pub const big_scene_group_members: bool =
     @hasDecl(gen, "GroupMemberCreateScNotify") and
     @hasDecl(gen, "GroupOrderReadyScNotify") and
     @hasDecl(gen, "SceneEntityAppearScNotify");
+
+pub const photo_camera_data: bool =
+    @hasDecl(gen, "PhotoCameraData");
+
+pub const camera_stickers: bool =
+    @hasDecl(gen, "CameraStickersInfo");
+
+pub const photo_frame: bool =
+    @hasDecl(gen, "PhotoFrameInfo");
+
+pub const avatar_special_gesture: bool =
+    @hasDecl(gen, "AvatarSpecialGestureInfo");
+
+pub const photo_filters: bool =
+    @hasDecl(gen, "PhotoFiltersInfo");

@@ -64,6 +64,10 @@ const template_tb_list: []const struct { []const u8, type } = &.{
     .{ "ActivityBattleQuestTemplateTb", ActivityBattleQuestTemplate },
     .{ "BuddyBaseTemplateTb", BuddyBaseTemplate },
     .{ "BigScenePortalTemplateTb", BigScenePortalTemplate },
+    .{ "CameraStickersTemplateTb", CameraStickersTemplate },
+    .{ "PhotoAvatarSpecialGestureTemplateTb", PhotoAvatarSpecialGestureTemplate },
+    .{ "PhotoFiltersCfgTemplateTb", PhotoFiltersCfgTemplate },
+    .{ "PhotoFrameTemplateTb", PhotoFrameTemplate },
 };
 
 const AvatarBaseTemplate = struct {
@@ -712,6 +716,43 @@ const BigScenePortalTemplate = struct {
         unk_7: fbs.Discard,
         unk_8: fbs.Discard,
         area_id: fbs.Int(u32),
+    };
+};
+
+const CameraStickersTemplate = struct {
+    id: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+    };
+};
+
+const PhotoAvatarSpecialGestureTemplate = struct {
+    id: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+    };
+};
+
+const PhotoFiltersCfgTemplate = struct {
+    id: u32,
+
+    const Fbs = struct {
+        id: fbs.Int(u32),
+    };
+};
+
+const PhotoFrameTemplate = struct {
+    id: u32,
+
+    const Fbs = struct {
+        unk_0: fbs.Discard,
+        unk_1: fbs.Discard,
+        thumbnail_path: fbs.Discard,
+        inner_asset_path: fbs.Discard,
+        outer_asset_path: fbs.Discard,
+        id: fbs.Int(u32),
     };
 };
 

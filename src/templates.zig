@@ -471,6 +471,34 @@ pub const BigScenePortal = struct {
     area_id: u32,
 };
 
+pub const CameraStickers = struct {
+    id: u32,
+
+    pub const Table = TemplateTb(CameraStickers, "CameraStickersTemplateTb", .id);
+    pub const table: Table = .init();
+};
+
+pub const PhotoAvatarSpecialGesture = struct {
+    id: u32,
+
+    pub const Table = TemplateTb(PhotoAvatarSpecialGesture, "PhotoAvatarSpecialGestureTemplateTb", .id);
+    pub const table: Table = .init();
+};
+
+pub const PhotoFiltersCfg = struct {
+    id: u32,
+
+    pub const Table = TemplateTb(PhotoFiltersCfg, "PhotoFiltersCfgTemplateTb", .id);
+    pub const table: Table = .init();
+};
+
+pub const PhotoFrame = struct {
+    id: u32,
+
+    pub const Table = TemplateTb(PhotoFrame, "PhotoFrameTemplateTb", .id);
+    pub const table: Table = .init();
+};
+
 pub const Text = struct {
     pub const Table = TemplateTb(Text, "assets/textmap.bin", .key);
     pub const table: Table = .init();

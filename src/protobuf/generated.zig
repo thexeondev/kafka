@@ -2524,8 +2524,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             @"camera_stickers": []const CameraStickersInfo = &.{},
             @"photo_frame": []const PhotoFrameInfo = &.{},
             @"NNBNAMGJDBD": []const MJLMFNMABOP = &.{},
-            @"avatar_action": []const AvatarActionInfo = &.{},
-            @"photo_filter": []const PhotoFilterInfo = &.{},
+            @"avatar_special_gesture": []const AvatarSpecialGestureInfo = &.{},
+            @"photo_filters": []const PhotoFiltersInfo = &.{},
             @"master_mode": bool = false,
             pub const xor_by_field = struct {
             };
@@ -2535,8 +2535,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"camera_stickers" = 3,
                 @"photo_frame" = 8,
                 @"NNBNAMGJDBD" = 9,
-                @"avatar_action" = 10,
-                @"photo_filter" = 12,
+                @"avatar_special_gesture" = 10,
+                @"photo_filters" = 12,
                 @"master_mode" = 15,
                 _,
             };
@@ -2546,16 +2546,16 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 @"camera_stickers": Iterator(CameraStickersInfo.Decoded) = .empty,
                 @"photo_frame": Iterator(PhotoFrameInfo.Decoded) = .empty,
                 @"NNBNAMGJDBD": Iterator(MJLMFNMABOP.Decoded) = .empty,
-                @"avatar_action": Iterator(AvatarActionInfo.Decoded) = .empty,
-                @"photo_filter": Iterator(PhotoFilterInfo.Decoded) = .empty,
+                @"avatar_special_gesture": Iterator(AvatarSpecialGestureInfo.Decoded) = .empty,
+                @"photo_filters": Iterator(PhotoFiltersInfo.Decoded) = .empty,
                 @"master_mode": bool = false,
             };
             pub const encoding_by_field = struct {
                 pub const @"camera_stickers": Encoding = .normal;
                 pub const @"photo_frame": Encoding = .normal;
                 pub const @"NNBNAMGJDBD": Encoding = .normal;
-                pub const @"avatar_action": Encoding = .normal;
-                pub const @"photo_filter": Encoding = .normal;
+                pub const @"avatar_special_gesture": Encoding = .normal;
+                pub const @"photo_filters": Encoding = .normal;
                 pub const @"master_mode": Encoding = .normal;
             };
         };
@@ -6205,10 +6205,10 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const message_name = "PhotoCameraSync";
             @"photo_frame": []const PhotoFrameInfo = &.{},
             @"camera_stickers": []const CameraStickersInfo = &.{},
-            @"avatar_action": []const AvatarActionInfo = &.{},
+            @"avatar_special_gesture": []const AvatarSpecialGestureInfo = &.{},
             @"NNBNAMGJDBD": []const MJLMFNMABOP = &.{},
             @"master_mode": bool = false,
-            @"photo_filter": []const PhotoFilterInfo = &.{},
+            @"photo_filters": []const PhotoFiltersInfo = &.{},
             pub const xor_by_field = struct {
             };
             pub const oneof_by_field = struct {
@@ -6216,10 +6216,10 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
             pub const FieldNumber = enum(u29) {
                 @"photo_frame" = 2,
                 @"camera_stickers" = 9,
-                @"avatar_action" = 11,
+                @"avatar_special_gesture" = 11,
                 @"NNBNAMGJDBD" = 12,
                 @"master_mode" = 13,
-                @"photo_filter" = 14,
+                @"photo_filters" = 14,
                 _,
             };
             pub const Decoded = struct {
@@ -6227,18 +6227,18 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const init: @This() = .{};
                 @"photo_frame": Iterator(PhotoFrameInfo.Decoded) = .empty,
                 @"camera_stickers": Iterator(CameraStickersInfo.Decoded) = .empty,
-                @"avatar_action": Iterator(AvatarActionInfo.Decoded) = .empty,
+                @"avatar_special_gesture": Iterator(AvatarSpecialGestureInfo.Decoded) = .empty,
                 @"NNBNAMGJDBD": Iterator(MJLMFNMABOP.Decoded) = .empty,
                 @"master_mode": bool = false,
-                @"photo_filter": Iterator(PhotoFilterInfo.Decoded) = .empty,
+                @"photo_filters": Iterator(PhotoFiltersInfo.Decoded) = .empty,
             };
             pub const encoding_by_field = struct {
                 pub const @"photo_frame": Encoding = .normal;
                 pub const @"camera_stickers": Encoding = .normal;
-                pub const @"avatar_action": Encoding = .normal;
+                pub const @"avatar_special_gesture": Encoding = .normal;
                 pub const @"NNBNAMGJDBD": Encoding = .normal;
                 pub const @"master_mode": Encoding = .normal;
-                pub const @"photo_filter": Encoding = .normal;
+                pub const @"photo_filters": Encoding = .normal;
             };
         };
         pub const FFFFCMFKHLB = struct {
@@ -67506,8 +67506,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"HPKEEJDLMPJ": Encoding = .normal;
             };
         };
-        pub const AvatarActionInfo = struct {
-            pub const message_name = "AvatarActionInfo";
+        pub const AvatarSpecialGestureInfo = struct {
+            pub const message_name = "AvatarSpecialGestureInfo";
             @"is_unlocked": bool = false,
             @"id": u32 = 0,
             pub const xor_by_field = struct {
@@ -67521,7 +67521,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = AvatarActionInfo;
+                pub const Parent = AvatarSpecialGestureInfo;
                 pub const init: @This() = .{};
                 @"is_unlocked": bool = false,
                 @"id": u32 = 0,
@@ -105684,8 +105684,8 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 pub const @"AMGGFNPFLHE": Encoding = .normal;
             };
         };
-        pub const PhotoFilterInfo = struct {
-            pub const message_name = "PhotoFilterInfo";
+        pub const PhotoFiltersInfo = struct {
+            pub const message_name = "PhotoFiltersInfo";
             @"is_unlocked": bool = false,
             @"id": u32 = 0,
             pub const xor_by_field = struct {
@@ -105699,7 +105699,7 @@ pub fn makeNamespace(comptime protobuf: ProtobufOptions) type {
                 _,
             };
             pub const Decoded = struct {
-                pub const Parent = PhotoFilterInfo;
+                pub const Parent = PhotoFiltersInfo;
                 pub const init: @This() = .{};
                 @"is_unlocked": bool = false,
                 @"id": u32 = 0,

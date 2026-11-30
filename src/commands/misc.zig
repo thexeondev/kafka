@@ -5,8 +5,10 @@ const cecilia = @import("../cecilia.zig");
 const client = cecilia.client;
 const Player = cecilia.Player;
 const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
 const templates = cecilia.templates;
+const protobuf = cecilia.protobuf;
+const gen = cecilia.protobuf.gen;
+const features = cecilia.protobuf.features;
 
 pub fn VideoGetInfoCsReq(session: Session(.VideoGetInfoCsReq)) !void {
     // TODO
@@ -62,6 +64,25 @@ pub fn GetSystemSettingsCsReq(session: Session(.GetSystemSettingsCsReq)) !void {
     });
 }
 
+const MiscBuffers = struct {
+    camera_stickers: if (features.camera_stickers)
+        [templates.CameraStickers.table.count]gen.CameraStickersInfo
+    else
+        void,
+    photo_frame: if (features.photo_frame)
+        [templates.PhotoFrame.table.count]gen.PhotoFrameInfo
+    else
+        void,
+    avatar_special_gesture: if (features.avatar_special_gesture)
+        [templates.PhotoAvatarSpecialGesture.table.count]gen.AvatarSpecialGestureInfo
+    else
+        void,
+    photo_filters: if (features.photo_filters)
+        [templates.PhotoFiltersCfg.table.count]gen.PhotoFiltersInfo
+    else
+        void,
+};
+
 pub fn GetMiscDataCsReq(session: Session(.GetMiscDataCsReq)) !void {
     const control_guise_avatar_base = session.player.storage.role.control_guise_avatar;
 
@@ -70,25 +91,72 @@ pub fn GetMiscDataCsReq(session: Session(.GetMiscDataCsReq)) !void {
         break :skin avatar.skin_id_maybe orelse 0;
     } else 0;
 
-    return session.respond(.{
-        .data = .{
-            .unlock = .{
-                .unlocked_list = templates.UnlockConfig.table.items(.id),
-            },
-            .teleport = .{
-                .unlocked_list = templates.TeleportConfig.table.items(.id),
-            },
-            .post_girl = .{
-                .show_post_girl_id_list = &.{3510055},
-                .post_girl_item_list = &.{.{ .id = 3510055 }},
-            },
-            .business_card = .{},
-            .player_accessory = .{
-                .control_guise_avatar_id = session.player.getControlGuiseAvatarId(),
-                .control_guise_avatar_skin_id = guise_skin_id,
-            },
+    var misc_data: gen.MiscData = .{
+        .unlock = .{
+            .unlocked_list = templates.UnlockConfig.table.items(.id),
         },
-    });
+        .teleport = .{
+            .unlocked_list = templates.TeleportConfig.table.items(.id),
+        },
+        .post_girl = .{
+            .show_post_girl_id_list = &.{3510055},
+            .post_girl_item_list = &.{.{ .id = 3510055 }},
+        },
+        .business_card = .{},
+        .player_accessory = .{
+            .control_guise_avatar_id = session.player.getControlGuiseAvatarId(),
+            .control_guise_avatar_skin_id = guise_skin_id,
+        },
+    };
+
+    var buffers: MiscBuffers = undefined;
+    if (features.photo_camera_data) {
+        var photo_camera: gen.PhotoCameraData = .{};
+
+        if (features.camera_stickers) {
+            var camera_stickers: ArrayList(gen.CameraStickersInfo) =
+                .initBuffer(&buffers.camera_stickers);
+
+            for (templates.CameraStickers.table.items(.id)) |id|
+                camera_stickers.appendAssumeCapacity(.{ .id = id, .is_unlocked = true });
+
+            photo_camera.camera_stickers = camera_stickers.items;
+        }
+
+        if (features.photo_frame) {
+            var photo_frame: ArrayList(gen.PhotoFrameInfo) =
+                .initBuffer(&buffers.photo_frame);
+
+            for (templates.PhotoFrame.table.items(.id)) |id|
+                photo_frame.appendAssumeCapacity(.{ .id = id, .is_unlocked = true });
+
+            photo_camera.photo_frame = photo_frame.items;
+        }
+
+        if (features.avatar_special_gesture) {
+            var avatar_special_gesture: ArrayList(gen.AvatarSpecialGestureInfo) =
+                .initBuffer(&buffers.avatar_special_gesture);
+
+            for (templates.PhotoAvatarSpecialGesture.table.items(.id)) |id|
+                avatar_special_gesture.appendAssumeCapacity(.{ .id = id, .is_unlocked = true });
+
+            photo_camera.avatar_special_gesture = avatar_special_gesture.items;
+        }
+
+        if (features.photo_filters) {
+            var photo_filters: ArrayList(gen.PhotoFiltersInfo) =
+                .initBuffer(&buffers.photo_filters);
+
+            for (templates.PhotoFiltersCfg.table.items(.id)) |id|
+                photo_filters.appendAssumeCapacity(.{ .id = id, .is_unlocked = true });
+
+            photo_camera.photo_filters = photo_filters.items;
+        }
+
+        misc_data.photo_camera = photo_camera;
+    }
+
+    return session.respond(.{ .data = misc_data });
 }
 
 pub fn ModSystemSettingsCsReq(session: Session(.ModSystemSettingsCsReq)) !void {
