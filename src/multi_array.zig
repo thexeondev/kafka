@@ -17,27 +17,13 @@ pub fn Bounded(comptime Struct: type, comptime capacity: u32) type {
 
         pub const Arrays = Arrays: {
             var array_types: [struct_info.field_types.len]type = undefined;
-            for (&array_types, struct_info.field_types) |*Array, Item|
-                Array.* = [capacity]Item;
+            for (&array_types, struct_info.field_types) |*Array, ItemType|
+                Array.* = [capacity]ItemType;
 
             break :Arrays @Struct(.auto, null, struct_info.field_names, &array_types, &@splat(.{}));
         };
 
-        pub const Ptr = Ptr: {
-            var ptr_field_types: [struct_info.field_types.len]type = undefined;
-
-            @setEvalBranchQuota(ptr_field_types.len);
-            for (&ptr_field_types, struct_info.field_types) |*PtrField, StructField|
-                PtrField.* = *StructField;
-
-            break :Ptr @Struct(
-                .auto,
-                null,
-                struct_info.field_names,
-                &ptr_field_types,
-                &@splat(.{}),
-            );
-        };
+        pub const Ptr = Item(Struct);
 
         pub fn addOneAssumeCapacity(list: *List) Ptr {
             assert(capacity > list.count);
@@ -103,9 +89,21 @@ pub fn Slice(comptime Struct: type) type {
     const struct_info = @typeInfo(Struct).@"struct";
     var slice_types: [struct_info.field_types.len]type = undefined;
 
+    @setEvalBranchQuota(slice_types.len);
     inline for (&slice_types, struct_info.field_types) |*SliceType, ItemType| {
         SliceType.* = []ItemType;
     }
 
     return @Struct(.auto, null, struct_info.field_names, &slice_types, &@splat(.{}));
+}
+
+pub fn Item(comptime Struct: type) type {
+    const struct_info = @typeInfo(Struct).@"struct";
+    var pointer_types: [struct_info.field_types.len]type = undefined;
+
+    @setEvalBranchQuota(pointer_types.len);
+    for (&pointer_types, struct_info.field_types) |*PointerType, ItemType|
+        PointerType.* = *ItemType;
+
+    return @Struct(.auto, null, struct_info.field_names, &pointer_types, &@splat(.{}));
 }
