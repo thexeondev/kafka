@@ -410,7 +410,7 @@ fn handleHttpClient(
 
     while (http.Request.receive(&stream_reader.interface, .{
         .target_buffer = &target_buffer,
-        .headers_limit = .limited(32),
+        .headers_limit = .limited(64),
     })) |request| {
         defer _ = per_request_arena_instance.reset(.retain_capacity);
 

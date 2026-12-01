@@ -642,7 +642,7 @@ pub fn initDefaults(storage: *Storage) void {
         .role = .{
             .avatar = .wise,
             .control_avatar = .wise,
-            .control_guise_avatar = Role.Guise.fromInt(1671).?,
+            .control_guise_avatar = Role.Guise.fromInt(1601).?,
         },
         .time = .{
             .day = @backingInt(Player.Time.Day.friday),
