@@ -1,36 +1,26 @@
 .{
     .version = .{
-        .tag = "CNBetaWin3.5.0",
+        .tag = "OSPRODWin3.4.0",
         .hotfix = .{
             .design_data = .{
-                .base_url = "https://autopatchcn.juequling.com/design_data/beta_live/output_20911196_4297396931/client/",
-                .data_revision = "20904810",
-                .md5_files = "[{\"fileName\":\"data_version\",\"fileSize\":6668,\"fileMD5\":\"14100536520629080028\"}]",
+                .base_url = "https://autopatchos.zenlesszonezero.com/design_data/3.4_live/output_20542020_ad7e38a145/client/",
+                .data_revision = "20542020",
+                .md5_files = "[{\"fileName\":\"data_version\",\"fileSize\":3245,\"fileMD5\":\"1718722360782072990\"}]",
             },
             .game_res = .{
-                .audio_revision = "20863416",
-                .base_url = "https://autopatchcn.juequling.com/game_res/beta_live/output_20911196_4297396931/client/",
-                .branch = "beta_live",
-                .md5_files = "[{\"fileName\":\"res_version\",\"fileSize\":3244990,\"fileMD5\":\"9234785359024025806\"},{\"fileName\":\"audio_version\",\"fileSize\":75208,\"fileMD5\":\"10405453099362290339\"},{\"fileName\":\"base_revision\",\"fileSize\":19,\"fileMD5\":\"8502724189784340285\"}]",
-                .res_revision = "20911196",
+                .audio_revision = "20542020",
+                .base_url = "https://autopatchos.zenlesszonezero.com/game_res/3.4_live/output_20542020_ad7e38a145/client/",
+                .branch = "3.4_live",
+                .md5_files = "[{\"fileName\":\"res_version\",\"fileSize\":1619417,\"fileMD5\":\"8096804366122666693\"},{\"fileName\":\"audio_version\",\"fileSize\":49179,\"fileMD5\":\"2386298820638509238\"},{\"fileName\":\"base_revision\",\"fileSize\":4,\"fileMD5\":\"4524394692449115962\"}]",
+                .res_revision = "20542020",
             },
             .silence_data = .{
-                .base_url = "https://autopatchcn.juequling.com/design_data/beta_live/output_20911196_4297396931/client_silence/",
-                .md5_files = "[{\"fileName\":\"silence_version\",\"fileSize\":648,\"fileMD5\":\"14608327526133916900\"}]",
-                .silence_revision = "20893147",
+                .base_url = "https://autopatchos.zenlesszonezero.com/design_data/3.4_live/output_20542020_ad7e38a145/client_silence/",
+                .md5_files = "[{\"fileName\":\"silence_version\",\"fileSize\":170,\"fileMD5\":\"15743752729912902833\"}]",
+                .silence_revision = "20542020",
             },
         },
-        .audio_overlay = .{
-            .upstream_url_prefix_original = "https://autopatchcn.juequling.com",
-            .upstream_url_overlay = "https://autopatchos.zenlesszonezero.com/game_res/3.3_live",
-            .directory_overlayed = "client/StandaloneWindows64/oversea",
-            .base_revision_original = "output_20863416_c0ed4475cf",
-            .base_revision_overlayed = "output_19316624_6fdf21fa4c",
-            .last_revision_original = "output_20911196_4297396931",
-            .last_revision_overlayed = "output_19815450_204c0cf87e",
-            .audio_version_size = 96537,
-            .audio_version_md5 = "13653176947588411745",
-        },
+        .audio_overlay = null,
     },
 
     // Overrides the battle stage accessible through "VR Training".
@@ -45,19 +35,11 @@
     } },
 
     .hadal = .{ .zones = .{
-        .{ .entrance = .free_training, .id = 890011 },
-        .{ .entrance = .hadal_zone_scheduled_1, .id = 620661 },
+        .{ .entrance = .hadal_zone_scheduled_1, .id = 62063 },
         .{ .entrance = .hadal_zone_stable, .id = 61001 },
         .{ .entrance = .hadal_zone_defensive, .id = 61002 },
         .{ .entrance = .hadal_zone_ambush, .id = 61003 },
-        .{ .entrance = .boss_challenge_trial_1, .id = 6905411 },
-        .{ .entrance = .boss_challenge_trial_2, .id = 6905511 },
-        .{ .entrance = .boss_challenge_trial_3, .id = 6905611 },
-        .{ .entrance = .hadal_zone_scheduled_2, .id = 620671 },
-        .{ .entrance = .hadal_zone_scheduled_3, .id = 620681 },
-        .{ .entrance = .boss_challenge_adversity_1, .id = 690502 },
-        .{ .entrance = .boss_challenge_adversity_2, .id = 6905421 },
-        .{ .entrance = .boss_challenge_adversity_3, .id = 6905521 },
-        .{ .entrance = .boss_challenge_adversity_4, .id = 6905621 },
+        .{ .entrance = .boss_challenge_trial_1, .id = 690511 },
+        .{ .entrance = .boss_challenge_adversity_1, .id = 690512 },
     } },
 }
