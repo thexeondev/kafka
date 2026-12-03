@@ -1,10 +1,10 @@
 const std = @import("std");
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
-const templates = cecilia.templates;
+const zinni = @import("../zinni.zig");
+const Player = zinni.Player;
+const Session = zinni.Session;
+const protobuf = zinni.protobuf;
+const templates = zinni.templates;
 
 pub fn GetAvatarDataCsReq(session: Session(.GetAvatarDataCsReq)) !void {
     var avatar_info_list: protobuf.pack.AvatarInfoList = .empty;

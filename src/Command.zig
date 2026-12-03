@@ -5,9 +5,9 @@ const Io = std.Io;
 const mem = std.mem;
 const assert = std.debug.assert;
 
-const cecilia = @import("cecilia.zig");
-const protobuf = cecilia.protobuf;
-const PacketHead = cecilia.protobuf.gen.PacketHead;
+const zinni = @import("zinni.zig");
+const protobuf = zinni.protobuf;
+const PacketHead = zinni.protobuf.gen.PacketHead;
 
 id: u16,
 head: []u8,

@@ -4,11 +4,11 @@ const std = @import("std");
 const Io = std.Io;
 const Allocator = std.mem.Allocator;
 
-const cecilia = @import("cecilia.zig");
-const fatal = cecilia.cli.fatal;
-const templates = cecilia.templates;
+const zinni = @import("zinni.zig");
+const fatal = zinni.cli.fatal;
+const templates = zinni.templates;
 
-pub const defaults: Configuration = @import("defaults/cecilia.zon");
+pub const defaults: Configuration = @import("defaults/zinni.zon");
 
 version: Version,
 training_override: TrainingOverride,

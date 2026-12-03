@@ -4,15 +4,15 @@ const mem = std.mem;
 const process = std.process;
 const Allocator = std.mem.Allocator;
 
-const cecilia = @import("cecilia");
-const Player = cecilia.Player;
-const templates = cecilia.templates;
+const zinni = @import("zinni");
+const Player = zinni.Player;
+const templates = zinni.templates;
 
-const log = std.log.scoped(.@"cecilia-print-player");
+const log = std.log.scoped(.@"zinni-print-player");
 
 fn usage(io: Io) noreturn {
     Io.File.stdout().writeStreamingAll(io,
-        \\Usage: cecilia print-player [input] [options]
+        \\Usage: zinni print-player [input] [options]
         \\
         \\Options:
         \\  --help, -h  Print this help and exit
@@ -22,7 +22,7 @@ fn usage(io: Io) noreturn {
     process.exit(0);
 }
 
-pub fn run(io: Io, gpa: Allocator, args: *cecilia.cli.Args) !void {
+pub fn run(io: Io, gpa: Allocator, args: *zinni.cli.Args) !void {
     var input_path_maybe: ?[]const u8 = null;
     var output_path_maybe: ?[]const u8 = null;
 

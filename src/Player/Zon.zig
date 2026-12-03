@@ -8,11 +8,11 @@ const mem = std.mem;
 const assert = std.debug.assert;
 const Allocator = std.mem.Allocator;
 
-const cecilia = @import("../cecilia.zig");
-const client = cecilia.client;
-const Player = cecilia.Player;
-const templates = cecilia.templates;
-const Storage = cecilia.Player.Storage;
+const zinni = @import("../zinni.zig");
+const client = zinni.client;
+const Player = zinni.Player;
+const templates = zinni.templates;
+const Storage = zinni.Player.Storage;
 
 role: Role,
 main_city: MainCity,

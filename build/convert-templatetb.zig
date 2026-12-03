@@ -8,7 +8,7 @@ const Allocator = std.mem.Allocator;
 fn usage(io: Io) noreturn {
     Io.File.stdout().writeStreamingAll(
         io,
-        "usage: cecilia-convert-templatetb [input_dir] [output_dir]\n",
+        "usage: zinni-convert-templatetb [input_dir] [output_dir]\n",
     ) catch {};
     process.exit(1);
 }

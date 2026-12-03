@@ -4,19 +4,19 @@ const mem = std.mem;
 const Allocator = std.mem.Allocator;
 const IpAddress = std.Io.net.IpAddress;
 
-const cecilia = @import("cecilia");
-const rsa = cecilia.rsa;
-const sdk = cecilia.sdk;
-const Player = cecilia.Player;
-const Command = cecilia.Command;
-const protobuf = cecilia.protobuf;
+const zinni = @import("zinni");
+const rsa = zinni.rsa;
+const sdk = zinni.sdk;
+const Player = zinni.Player;
+const Command = zinni.Command;
+const protobuf = zinni.protobuf;
 const PacketHead = protobuf.gen.PacketHead;
 const PlayerGetTokenCsReq = protobuf.gen.PlayerGetTokenCsReq;
 const PlayerGetTokenScRsp = protobuf.gen.PlayerGetTokenScRsp;
 
 const initial_decrypt_vector = @embedFile("assets/encryption/initial_vector.bin");
 
-const log = std.log.scoped(.@"cecilia::gateway");
+const log = std.log.scoped(.@"zinni::gateway");
 
 const Server = @import("root").Server;
 
@@ -156,7 +156,7 @@ fn serveConnection(
             .needs_save = false,
         };
 
-        var session: cecilia.session.TypeErased = .{
+        var session: zinni.session.TypeErased = .{
             .command = &command,
             .player = &player,
             .time = &.{
@@ -171,7 +171,7 @@ fn serveConnection(
             .conf = server.conf,
         };
 
-        try cecilia.commands.execute(&session);
+        try zinni.commands.execute(&session);
 
         if (session.player.needs_save) {
             try player_storage.saveToFile(io, server.storage.player_dir, player_storage_file_path);
@@ -195,7 +195,7 @@ const Client = struct {
         client.player_uid = token.player_uid;
         client.packet_id_counter = 0;
 
-        cecilia.random.getDecryptVector(&client.decrypt_vector, token.rand_key);
+        zinni.random.getDecryptVector(&client.decrypt_vector, token.rand_key);
     }
 };
 

@@ -1,10 +1,10 @@
 const std = @import("std");
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
-const StaticIntMap = cecilia.StaticIntMap;
+const zinni = @import("../zinni.zig");
+const Player = zinni.Player;
+const Session = zinni.Session;
+const protobuf = zinni.protobuf;
+const StaticIntMap = zinni.StaticIntMap;
 
 pub fn EnterWorldCsReq(session: Session(.EnterWorldCsReq)) !void {
     session.player.enterLastScene();

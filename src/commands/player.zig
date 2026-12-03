@@ -1,8 +1,8 @@
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const protobuf = cecilia.protobuf;
-const templates = cecilia.templates;
+const zinni = @import("../zinni.zig");
+const Player = zinni.Player;
+const Session = zinni.Session;
+const protobuf = zinni.protobuf;
+const templates = zinni.templates;
 
 pub fn PlayerLoginCsReq(session: Session(.PlayerLoginCsReq)) !void {
     return session.respond(.{});

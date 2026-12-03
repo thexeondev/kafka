@@ -1,5 +1,5 @@
-const cecilia = @import("../cecilia.zig");
-const gen = cecilia.protobuf.gen;
+const zinni = @import("../zinni.zig");
+const gen = zinni.protobuf.gen;
 
 pub const hall_npcs: bool =
     @hasDecl(gen, "NpcInfo") and

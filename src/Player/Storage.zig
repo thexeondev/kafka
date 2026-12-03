@@ -23,11 +23,11 @@ const mem = std.mem;
 const assert = std.debug.assert;
 const hasUniqueRepresentation = std.meta.hasUniqueRepresentation;
 
-const cecilia = @import("../cecilia.zig");
-const Player = cecilia.Player;
-const client = cecilia.client;
-const templates = cecilia.templates;
-const multi_array = cecilia.multi_array;
+const zinni = @import("../zinni.zig");
+const Player = zinni.Player;
+const client = zinni.client;
+const templates = zinni.templates;
+const multi_array = zinni.multi_array;
 
 comptime {
     if (builtin.target.cpu.arch.endian() != .little)
@@ -642,7 +642,7 @@ pub fn initDefaults(storage: *Storage) void {
         .role = .{
             .avatar = .wise,
             .control_avatar = .wise,
-            .control_guise_avatar = Role.Guise.fromInt(1601).?,
+            .control_guise_avatar = Role.Guise.fromInt(1681).?,
         },
         .time = .{
             .day = @backingInt(Player.Time.Day.friday),

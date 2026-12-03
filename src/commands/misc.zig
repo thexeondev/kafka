@@ -1,14 +1,14 @@
 const std = @import("std");
 const ArrayList = std.ArrayList;
 
-const cecilia = @import("../cecilia.zig");
-const client = cecilia.client;
-const Player = cecilia.Player;
-const Session = cecilia.Session;
-const templates = cecilia.templates;
-const protobuf = cecilia.protobuf;
-const gen = cecilia.protobuf.gen;
-const features = cecilia.protobuf.features;
+const zinni = @import("../zinni.zig");
+const client = zinni.client;
+const Player = zinni.Player;
+const Session = zinni.Session;
+const templates = zinni.templates;
+const protobuf = zinni.protobuf;
+const gen = zinni.protobuf.gen;
+const features = zinni.protobuf.features;
 
 pub fn VideoGetInfoCsReq(session: Session(.VideoGetInfoCsReq)) !void {
     // TODO
@@ -96,8 +96,8 @@ pub fn GetMiscDataCsReq(session: Session(.GetMiscDataCsReq)) !void {
             .unlocked_list = templates.TeleportConfig.table.items(.id),
         },
         .post_girl = .{
-            .show_post_girl_id_list = &.{3510055},
-            .post_girl_item_list = &.{.{ .id = 3510055 }},
+            .show_post_girl_id_list = &.{3510063},
+            .post_girl_item_list = &.{.{ .id = 3510063 }},
         },
         .business_card = .{},
         .player_accessory = .{
