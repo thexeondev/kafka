@@ -28,7 +28,7 @@ To see the available commands and their options, run `cecilia --help`.
 
 Some options can be customized through a configuration file. Default settings are declared in [defaults/cecilia.zon](defaults/cecilia.zon).
 
-Before trying to connect to server, make sure you have the compatible client version (`CNBetaWin3.5.0` at the time of writing) and [harp](https://git.xeondev.com/cecilia/harp) installed.
+Before trying to connect to server, make sure you have the compatible client version (`CNBetaWin3.5.1` at the time of writing) and [harp](https://git.xeondev.com/cecilia/harp) installed.
 
 ## Features
 Remielle is in active development. At present, it has the following features available:
